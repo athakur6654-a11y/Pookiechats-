@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Hello, World!</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+      <h1 class="title">Hello World!</h1>
+      <p id="currentTime"></p>
+      <script src="script.js"></script>
+  </body>
+</html><!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ff78ad">
+<title>Pookie Chats 💗</title>
+<style>
+:root{--pink:#ff78ad;--pink2:#ffe3ef;--purple:#eee8ff;--ink:#43283a;--muted:#927889}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fff0f6,#f2efff);font-family:system-ui,Arial,sans-serif;color:var(--ink);min-height:100vh}
+header{height:68px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:#ffffffd9;backdrop-filter:blur(12px);border-bottom:1px solid #f5dce8;position:sticky;top:0;z-index:5}
+.brand{font-size:22px;font-weight:900;color:#e64f94}.wrap{max-width:980px;margin:26px auto;padding:0 15px}
+.card{background:#ffffffed;border:1px solid #f4dce8;border-radius:24px;padding:22px;box-shadow:0 12px 34px #9c557014}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.hidden{display:none!important}
+h1,h2{margin:0 0 12px}p{line-height:1.5}.muted{color:var(--muted);font-size:13px}
+input{width:100%;padding:13px 14px;border:1px solid #efd5e2;border-radius:13px;margin:7px 0 12px;font:inherit;outline:none}input:focus{border-color:var(--pink)}
+button{border:0;border-radius:14px;padding:12px 17px;background:var(--pink);color:#fff;font-weight:750;font:inherit;cursor:pointer}button.alt{background:#f3e7ef;color:#75435d}button:disabled{opacity:.55}
+#authMsg,#roomMsg{min-height:20px;color:#a33c72}
+.tabs{display:flex;gap:8px;margin:14px 0}.tab{background:#f2e7ef;color:#75435d}.tab.active{background:var(--pink);color:#fff}
+.chat{height:67vh;min-height:400px;display:flex;flex-direction:column;padding:0;overflow:hidden}
+.chathead{padding:15px 18px;border-bottom:1px solid #f3e0e9;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.messages{flex:1;overflow:auto;padding:15px;background:linear-gradient(#fffafd,#fff)}
+.msg{max-width:80%;padding:10px 14px;margin:8px 0;border-radius:18px;background:var(--purple);overflow-wrap:anywhere}
+.msg.mine{margin-left:auto;background:var(--pink2);border-bottom-right-radius:5px}.msg.theirs{border-bottom-left-radius:5px}
+.msg small{display:block;font-size:10px;color:#927889;margin-top:5px}.sticker{font-size:25px;display:block;margin-top:3px}
+.composer{display:flex;gap:8px;padding:11px;border-top:1px solid #f3e0e9}.composer input{flex:1;min-width:0;margin:0}
+.reel{width:min(100%,360px);aspect-ratio:9/16;border:0;border-radius:18px;background:#171017}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.wrap{margin:15px auto}.chat{height:70vh}.msg{max-width:90%}}
+</style>
+</head>
+<body>
+<header><div class="brand">💗 Pookie Chats 😼</div><div><span id="userLabel" class="muted"></span> <button id="logoutBtn" class="alt hidden">Logout</button></div></header>
+<main class="wrap">
+<section id="authView" class="card">
+<h1>Welcome to Pookie Chats 🧸</h1><p class="muted">Tum dono ka apna private corner 💗</p>
+<div class="grid">
+<div><h2>Login</h2><input id="loginUser" placeholder="Username" autocomplete="username"><input id="loginPass" type="password" placeholder="Password" autocomplete="current-password"><button id="loginBtn">Login 💌</button></div>
+<div><h2>Naya account</h2><input id="signupUser" placeholder="Username (3-20 letters/numbers/_)" autocomplete="username"><input id="signupPass" type="password" placeholder="Password (minimum 8 characters)" autocomplete="new-password"><button id="signupBtn">Create account ✨</button></div>
+</div><p id="authMsg" class="muted"></p>
+</section>
+
+<section id="roomView" class="hidden">
+<div class="card"><h1>Hi, Pookie! 💗</h1><p class="muted">Room ek hi baar banana/join karna hai. Agli baar login hote hi saved room khul jayega.</p><div class="grid">
+<div><h2>🏠 Create room</h2><input id="roomCreateName" placeholder="Room name"><input id="roomCreatePass" type="password" placeholder="Room password (6+ characters)"><button id="createRoomBtn">Create room</button></div>
+<div><h2>💌 Join room</h2><input id="roomJoinName" placeholder="Room name"><input id="roomJoinPass" type="password" placeholder="Room password"><button id="joinRoomBtn">Join room</button></div>
+</div><p id="roomMsg" class="muted"></p></div>
+</section>
+
+<section id="mainView" class="hidden">
+<div class="tabs"><button class="tab active" data-panel="chatPanel">💬 Chat</button><button class="tab" data-panel="reelsPanel">🎬 Reels</button><button class="tab" data-panel="infoPanel">💗 Room</button></div>
+<div id="chatPanel" class="card chat">
+<div class="chathead"><div><b id="roomTitle">Pookie Room</b><div id="typingLabel" class="muted">Tum dono ka private room</div></div><button id="switchRoomBtn" class="alt">Room settings</button></div>
+<div id="messages" class="messages"></div>
+<div class="composer"><input id="messageInput" placeholder="Kuch pyaara sa likho..."><button id="sendBtn">Send 💗</button></div>
+</div>
+<div id="reelsPanel" class="card hidden"><h2>🎬 Pookie Reels</h2><p class="muted">Public YouTube video/Shorts ya direct MP4 link paste karo. Instagram Reel embed har link par allowed nahi hota.</p><input id="reelInput" placeholder="Video link paste karo"><button id="playReelBtn">Play video</button><div id="reelOutput" style="margin-top:16px"></div></div>
+<div id="infoPanel" class="card hidden"><h2>💗 Hamara room</h2><p id="roomInfo" class="muted"></p><p class="muted">Room aur chat history account ke saath save rahegi. Logout karke wapas login karoge to room automatic open hoga.</p></div>
+</section>
+</main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,getDoc,collection,addDoc,query,orderBy,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFunctions,httpsCallable} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
+
+// Firebase Console se apne project ki values yahan paste karna.
+const firebaseConfig={
+ apiKey:"PASTE_API_KEY",
+ authDomain:"PASTE_PROJECT_ID.firebaseapp.com",
+ projectId:"PASTE_PROJECT_ID",
+ appId:"PASTE_APP_ID"
+};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),functions=getFunctions(app);
+const createRoomFn=httpsCallable(functions,"createRoom"),joinRoomFn=httpsCallable(functions,"joinRoom");
+const $=id=>document.getElementById(id);let me=null,username="",room=null,unsubscribe=null;
+const emailFor=u=>u.trim().toLowerCase()+"@pookie.local";
+function view(id){["authView","roomView","mainView"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function sticker(t){t=t.toLowerCase();if(/love|pyaar|pyar|i love/.test(t))return"❤️🧸";if(/miss|yaad/.test(t))return"🥺💗";if(/good morning|morning/.test(t))return"🌸☀️";if(/good night|night/.test(t))return"🌙🧸";if(/sorry|maaf/.test(t))return"🥹🌷";if(/haha|lol/.test(t))return"😂🐼";if(/thank/.test(t))return"🎀💖";return""}
+async function enterRoom(id,name){room={id,name};localStorage.setItem("pookieRoomId",id);localStorage.setItem("pookieRoomName",name);$("roomTitle").textContent="💗 "+name;$("roomInfo").textContent="Room name: "+name;view("mainView");if(unsubscribe)unsubscribe();
+ const q=query(collection(db,"rooms",id,"messages"),orderBy("createdAt","asc"));
+ unsubscribe=onSnapshot(q,snap=>{let box=$("messages");box.innerHTML="";snap.forEach(d=>{let m=d.data(),el=document.createElement("div");el.className="msg "+(m.uid===me.uid?"mine":"theirs");let body=document.createElement("div");body.textContent=m.text||"";el.append(body);let st=sticker(m.text||"");if(st){let span=document.createElement("span");span.className="sticker";span.textContent=st;el.append(span)}let meta=document.createElement("small");meta.textContent=(m.username||"Pookie")+" · "+(m.createdAt?.toDate?m.createdAt.toDate().toLocaleString():"");el.append(meta);box.append(el)});box.scrollTop=box.scrollHeight;
+ if(snap.docChanges().some(c=>c.type==="added"&&c.doc.data().uid!==me.uid)&&document.hidden&&"Notification"in window&&Notification.permission==="granted")new Notification("Pookie Chats 💗",{body:"Tumhe naya message aaya hai!"});
+ });
+}
+async function send(){let text=$("messageInput").value.trim();if(!text||!room)return;$("sendBtn").disabled=true;try{await addDoc(collection(db,"rooms",room.id,"messages"),{uid:me.uid,username,text,createdAt:serverTimestamp()});$("messageInput").value=""}catch(e){alert("Message send nahi hua: "+e.message)}finally{$("sendBtn").disabled=false}}
+$("sendBtn").onclick=send;$("messageInput").addEventListener("keydown",e=>{if(e.key==="Enter")send()});
+$("signupBtn").onclick=async()=>{try{let u=$("signupUser").value.trim(),p=$("signupPass").value;if(!/^[a-zA-Z0-9_]{3,20}$/.test(u)||p.length<8)throw Error("Username 3-20 characters aur password kam se kam 8 characters ka rakho.");await createUserWithEmailAndPassword(auth,emailFor(u),p)}catch(e){$("authMsg").textContent=e.message}};
+$("loginBtn").onclick=async()=>{try{await signInWithEmailAndPassword(auth,emailFor($("loginUser").value),$("loginPass").value)}catch(e){$("authMsg").textContent="Login nahi hua. Username/password check karo."}};
+$("createRoomBtn").onclick=async()=>{try{let r=await createRoomFn({roomName:$("roomCreateName").value,roomPassword:$("roomCreatePass").value});await enterRoom(r.data.roomId,r.data.roomName)}catch(e){$("roomMsg").textContent=e.message}};
+$("joinRoomBtn").onclick=async()=>{try{let r=await joinRoomFn({roomName:$("roomJoinName").value,roomPassword:$("roomJoinPass").value});await enterRoom(r.data.roomId,r.data.roomName)}catch(e){$("roomMsg").textContent=e.message}};
+$("switchRoomBtn").onclick=()=>{if(unsubscribe)unsubscribe();localStorage.removeItem("pookieRoomId");localStorage.removeItem("pookieRoomName");room=null;view("roomView")};
+$("logoutBtn").onclick=()=>signOut(auth);
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["chatPanel","reelsPanel","infoPanel"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.panel))});
+$("playReelBtn").onclick=()=>{let raw=$("reelInput").value.trim(),out=$("reelOutput");out.innerHTML="";try{let u=new URL(raw);if(u.protocol!=="https:"&&u.protocol!=="http:")throw Error();if(u.hostname.includes("youtube.com")||u.hostname==="youtu.be"){let id=u.hostname==="youtu.be"?u.pathname.slice(1):u.searchParams.get("v")||u.pathname.split("/").filter(Boolean).pop();let f=document.createElement("iframe");f.className="reel";f.src="https://www.youtube.com/embed/"+encodeURIComponent(id);f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;out.append(f)}else if(/\.(mp4|webm|ogg)(\?.*)?$/i.test(u.pathname)){let v=document.createElement("video");v.className="reel";v.controls=true;v.src=u.href;out.append(v)}else{let a=document.createElement("a");a.href=u.href;a.target="_blank";a.rel="noopener";a.textContent="Video original app/site par kholo ↗";out.append(a);let p=document.createElement("p");p.className="muted";p.textContent="Is platform par direct embed allow nahi ho sakta.";out.append(p)}}catch{$("reelOutput").textContent="Sahi public video link paste karo."}};
+onAuthStateChanged(auth,async user=>{me=user;if(!user){username="";$("userLabel").textContent="";$("logoutBtn").classList.add("hidden");view("authView");return}
+ $("logoutBtn").classList.remove("hidden");const userDoc=await getDoc(doc(db,"users",user.uid));username=userDoc.exists()?userDoc.data().username:(user.email.split("@")[0]);$("userLabel").textContent="Hi, "+username;
+ if("Notification"in window&&Notification.permission==="default"){try{await Notification.requestPermission()}catch{}}
+ const saved=userDoc.exists()?userDoc.data().activeRoomId:null;
+ if(saved){try{const r=await getDoc(doc(db,"rooms",saved));if(r.exists()){await enterRoom(saved,r.data().roomName);return}}catch(e){}}
+ view("roomView");
+});
+</script>
+</body></html>
